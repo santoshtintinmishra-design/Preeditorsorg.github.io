@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjBmNWQ0MDUwMTk3Y2VjYTZlNzQ4NWJlZmE4OTk2ZGQ3OTJlYTVkMDkiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMjM1MzQ0OTcyNTU5NjkyODA4NiIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzI5OTQwMmUxN2YxZjMzZWFfaW5kZXguaHRtbC01NzAifSwiZXhwIjoxNzc5OTYzNjQ4LCJpYXQiOjE3Nzk5NjAwNDgsImFsZyI6IlJTMjU2In0.fEllhhogUk9Ah6TVrkrQ6bkkd99I0cr_Iy6FhuFVqA498B1j1E0I8U6I5gE_3Q3DnwQdgqFqywD3mo1OZRow3ccXDOxnEOiXUNR9aU_5R6ekHeGeb0EYXjOJwcPFwF9vj8Nj_7LHLFm0z8KkU0LVQ5Am2DGwzeqDLDseQxZXCNgcT2DLnM33gLodFtKbteGNOnk13XFfwE6aSBJf9zuN7RFRi73Sv4V7nE7IAu7OiymiTDhAAonEFeB6cjGigBIKizMNZNhvZzrnXg8wADv-_IWJzzEpXO07ESW9BwTmH8LMbS3R6P6Bn_NxC2BoQWF7szpUF9wUExXPcF7hlnEkcg","c_299402e17f1f33ea_index.html-570")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){var c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){var b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){let [c,,e]=ia.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;var c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){var d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){var d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function ua(a,b){return t(function*(){var d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){var d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield wa(a,b);e=yield B(e);var f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;let c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){var b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";var l=0,t=null,r=null,q=[],F=new TextEncoder,G=new TextDecoder;
+c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*16|0;return(f===
+"x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;(g=t)==null||g.postMessage(a)}};
+Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preeditorsorg | Professional Editing Suite &amp; Services</title>
+    <!-- Tailwind CSS for high-fidelity responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for modern aesthetic elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for polished typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#edd8ff',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom UI Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+        
+        /* Premium custom glowing buttons and hover effects */
+        .glow-btn-purple {
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-btn-purple:hover {
+            box-shadow: 0 0 25px rgba(124, 58, 237, 0.7);
+            transform: translateY(-1px);
+        }
+        .glow-btn-green {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-btn-green:hover {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+            transform: translateY(-1px);
+        }
+        .glow-btn-amber {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-btn-amber:hover {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
+            transform: translateY(-1px);
+        }
+        
+        /* Shimmer overlay animation for native sponsor slots */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-mask {
+            background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-20{bottom:-5rem}.-left-20{left:-5rem}.-right-20{right:-5rem}.-top-20{top:-5rem}.right-0{right:0px}.top-0{top:0px}.bottom-6{bottom:1.5rem}.right-6{right:1.5rem}.left-6{left:1.5rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:0.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mb-3\.5{margin-bottom:0.875rem}.mr-2{margin-right:0.5rem}.mt-8{margin-top:2rem}.mt-12{margin-top:3rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:0.625rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-80{height:20rem}.h-9{height:2.25rem}.h-\[300px\]{height:300px}.max-h-\[500px\]{max-height:500px}.max-h-\[450px\]{max-height:450px}.min-h-\[350px\]{min-height:350px}.min-h-screen{min-height:100vh}.min-h-\[400px\]{min-height:400px}.w-1{width:0.25rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:0.625rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-80{width:20rem}.w-full{width:100%}.w-px{width:1px}.w-9{width:2.25rem}.w-4{width:1rem}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-none{max-width:none}.max-w-full{max-width:100%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-b-xl{border-bottom-right-radius:0.75rem;border-bottom-left-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.rounded-bl-xl{border-bottom-left-radius:0.75rem}.border{border-width:1px}.border-x{border-left-width:1px;border-right-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-brand-500\/20{border-color:rgb(139 92 246 / 0.2)}.border-brand-500\/30{border-color:rgb(139 92 246 / 0.3)}.border-emerald-900\/30{border-color:rgb(6 78 59 / 0.3)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-rose-900\/30{border-color:rgb(136 19 55 / 0.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-emerald-500\/20{border-color:rgb(16 185 129 / 0.2)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-amber-500\/20{border-color:rgb(245 158 11 / 0.2)}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42 / var(--tw-border-opacity, 1))}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-brand-500\/20{background-color:rgb(139 92 246 / 0.2)}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-brand-600\/10{background-color:rgb(124 58 237 / 0.1)}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/20{background-color:rgb(2 44 34 / 0.2)}.bg-indigo-500\/10{background-color:rgb(99 102 241 / 0.1)}.bg-indigo-500\/25{background-color:rgb(99 102 241 / 0.25)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-rose-950\/40{background-color:rgb(76 5 25 / 0.4)}.bg-sky-600\/10{background-color:rgb(2 132 199 / 0.1)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/65{background-color:rgb(15 23 42 / 0.65)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-violet-600\/10{background-color:rgb(124 58 237 / 0.1)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600\/10{background-color:rgb(5 150 105 / 0.1)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/25{background-color:rgb(245 158 11 / 0.25)}.bg-amber-600\/10{background-color:rgb(217 119 6 / 0.1)}.bg-slate-900\/40{background-color:rgb(15 23 42 / 0.4)}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.from-brand-600{--tw-gradient-from:#7c3aed var(--tw-gradient-from-position);--tw-gradient-to:rgb(124 58 237 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-950{--tw-gradient-from:#020617 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-indigo-500{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.to-indigo-950\/70{--tw-gradient-to:rgb(30 27 75 / 0.7) var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pb-5{padding-bottom:1.25rem}.pt-5{padding-top:1.25rem}.pl-1{padding-left:0.25rem}.pt-1{padding-top:0.25rem}.pt-3\.5{padding-top:0.875rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[11px\]{font-size:11px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-normal{line-height:1.5}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-brand-500{--tw-text-opacity:1;color:rgb(139 92 246 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-violet-400{--tw-text-opacity:1;color:rgb(167 139 250 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-brand-500{accent-color:#8b5cf6}.opacity-0{opacity:0}.opacity-\[0\.02\]{opacity:0.02}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-brand-500\/20{--tw-shadow-color:rgb(139 92 246 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-brand-900\/40{--tw-shadow-color:rgb(76 29 149 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-900\/20{--tw-shadow-color:rgb(6 78 59 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur-\[100px\]{--tw-blur:blur(100px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-brand-500 *::selection{--tw-bg-opacity:1;background-color:rgb(139 92 246 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-brand-500::selection{--tw-bg-opacity:1;background-color:rgb(139 92 246 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.after\:absolute::after{content:var(--tw-content);position:absolute}.after\:left-\[2px\]::after{content:var(--tw-content);left:2px}.after\:top-\[2px\]::after{content:var(--tw-content);top:2px}.after\:h-4::after{content:var(--tw-content);height:1rem}.after\:w-4::after{content:var(--tw-content);width:1rem}.after\:rounded-full::after{content:var(--tw-content);border-radius:9999px}.after\:border::after{content:var(--tw-content);border-width:1px}.after\:border-slate-300::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.after\:bg-slate-300::after{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.after\:transition-all::after{content:var(--tw-content);transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.after\:content-\[\'\'\]::after{--tw-content:'';content:var(--tw-content)}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.hover\:border-slate-700:hover{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.hover\:bg-brand-500:hover{--tw-bg-opacity:1;background-color:rgb(139 92 246 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-500:hover{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900\/40:hover{background-color:rgb(136 19 55 / 0.4)}.hover\:bg-rose-950\/50:hover{background-color:rgb(76 5 25 / 0.5)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:text-emerald-300:hover{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.hover\:text-rose-400:hover{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-slate-300:hover{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.hover\:text-slate-400:hover{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-brand-500\/5:hover{--tw-shadow-color:rgb(139 92 246 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.focus\:border-brand-500:focus{--tw-border-opacity:1;border-color:rgb(139 92 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-brand-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(139 92 246 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:translate-x-1{--tw-translate-x:0.25rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-sky-600\/25{background-color:rgb(2 132 199 / 0.25)}.group:hover .group-hover\:bg-violet-600\/25{background-color:rgb(124 58 237 / 0.25)}.group:hover .group-hover\:text-violet-400{--tw-text-opacity:1;color:rgb(167 139 250 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}.peer:checked ~ .peer-checked\:border-brand-500{--tw-border-opacity:1;border-color:rgb(139 92 246 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:bg-brand-600{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:bg-brand-600\/15{background-color:rgb(124 58 237 / 0.15)}.peer:checked ~ .peer-checked\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.peer:checked ~ .peer-checked\:after\:translate-x-full::after{content:var(--tw-content);--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked ~ .peer-checked\:after\:border-white::after{content:var(--tw-content);--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.peer:focus ~ .peer-focus\:outline-none{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-auto{width:auto}.sm\:flex-initial{flex:0 1 auto}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:text-left{text-align:left}}@media (min-width: 1024px){.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:flex{display:flex}.lg\:w-3\/4{width:75%}.lg\:w-1\/4{width:25%}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:p-12{padding:3rem}.lg\:p-8{padding:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-5xl{font-size:3rem;line-height:1}.lg\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1280px){.xl\:flex{display:flex}.xl\:hidden{display:none}}</style></head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- TOP SPONSORED BANNER (Interactive Live Ad Block) -->
+    <div id="top-ad-banner" class="bg-slate-900 border-b border-slate-800 py-2.5 px-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] uppercase font-black tracking-wider bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded border border-amber-500/40">Sponsored Ad</span>
+                <p id="ad-text-top" class="text-xs text-slate-300 font-medium">✨ Premium VPS Cloud Servers by Hostinger. 99.9% Uptime with SSD speed. Use code <span class="text-amber-400 font-bold">PREEDITORS</span> for extra 10% off!</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a id="ad-link-top" href="https://www.hostinger.com" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-400 hover:text-brand-300 font-bold underline shrink-0 flex items-center gap-1" onclick="registerAdClick('top-banner')">
+                    Get Server Offer <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+                <button onclick="dismissAdElement('top-ad-banner')" class="text-slate-500 hover:text-slate-355 transition-colors" title="Dismiss Premium Ad">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN RESPONSIVE HEADER & BRANDING NAVIGATION -->
+    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-4">
+            
+            <!-- Preeditorsorg Premium Logo Layout -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-2xl tracking-tight text-white flex items-center gap-1.5">
+                        Preeditors<span class="text-brand-400">org</span>
+                        <span class="text-[10px] py-0.5 px-2 rounded-full bg-brand-500/20 text-brand-300 font-semibold border border-brand-500/30">Live Suite</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400 tracking-wider uppercase font-extrabold">Professional Post-Production Desk</p>
+                </div>
+            </div>
+
+            <!-- Desktop View Main Navigation Toggles -->
+            <nav class="hidden xl:flex items-center gap-1 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-house mr-1.5 text-xs"></i>Home
+                </button>
+                <button onclick="switchView('text-editor')" id="nav-text-editor" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-file-invoice mr-1.5 text-xs"></i>Doc Editor
+                </button>
+                <button onclick="switchView('image-editor')" id="nav-image-editor" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-sliders mr-1.5 text-xs"></i>Image Canvas
+                </button>
+                <button onclick="switchView('services')" id="nav-services" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-calculator mr-1.5 text-xs"></i>Pricing Engine
+                </button>
+                <button onclick="switchView('ad-console')" id="nav-ad-console" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200">
+                    <i class="fa-solid fa-chart-line text-xs text-amber-400"></i>Ad Manager
+                </button>
+                <button onclick="switchView('go-live')" id="nav-go-live" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-sm">
+                    <i class="fa-solid fa-circle-play text-xs text-emerald-450 animate-pulse"></i>Go Live Setup
+                </button>
+            </nav>
+
+            <!-- Direct Hotline Calling & WhatsApp Contacts -->
+            <div class="flex items-center gap-2.5">
+                <a href="tel:+918412832442" class="hidden lg:flex items-center gap-2 bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-600 text-slate-200 px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    <i class="fa-solid fa-phone text-emerald-400 animate-bounce"></i> +91 8412832442
+                </a>
+                <a href="https://wa.me/918412832442?text=Hi%20Preeditorsorg!%20I%20need%20professional%20editing%2520support." target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-emerald-900/20 glow-btn-green">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">WhatsApp Contact</span>
+                    <span class="sm:hidden">WhatsApp</span>
+                </a>
+                
+                <!-- Mobile Navigation Trigger Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileNavDrawer()" class="xl:hidden bg-slate-800 p-2 rounded-xl border border-slate-750 hover:bg-slate-700 transition-colors text-slate-300">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE EXPANDABLE NAV DRAWER -->
+        <div id="mobile-menu" class="hidden w-full xl:hidden mt-4 pt-4 border-t border-slate-800 flex flex-col gap-2">
+            <button onclick="switchView('dashboard')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl bg-brand-600/10 border border-brand-500/20 text-brand-300 font-bold text-sm">
+                <i class="fa-solid fa-house w-6 text-brand-400"></i>Preeditorsorg Home
+            </button>
+            <button onclick="switchView('text-editor')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-sm font-semibold transition-colors">
+                <i class="fa-solid fa-file-invoice w-6 text-slate-500"></i>Document Editor
+            </button>
+            <button onclick="switchView('image-editor')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-sm font-semibold transition-colors">
+                <i class="fa-solid fa-sliders w-6 text-slate-500"></i>Image Canvas Processor
+            </button>
+            <button onclick="switchView('services')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-sm font-semibold transition-colors">
+                <i class="fa-solid fa-calculator w-6 text-slate-500"></i>Interactive Quote Builder
+            </button>
+            <button onclick="switchView('ad-console')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-sm font-semibold transition-colors">
+                <i class="fa-solid fa-chart-line w-6 text-amber-550"></i>Ad Manager Console
+            </button>
+            <button onclick="switchView('go-live')" class="mobile-nav-btn text-left px-4 py-3 rounded-xl bg-emerald-950/20 border border-emerald-900/30 text-emerald-400 text-sm font-bold transition-colors">
+                <i class="fa-solid fa-circle-play w-6 text-emerald-450 animate-pulse"></i>Deployment Wizard (Google Live)
+            </button>
+            
+            <div class="mt-2 p-4 rounded-xl bg-slate-950 border border-slate-850 flex flex-col gap-3">
+                <p class="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Direct Business Call Hotlines</p>
+                <a href="tel:+918412832442" class="flex items-center gap-3 text-slate-200 hover:text-white text-sm font-bold">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700">
+                        <i class="fa-solid fa-phone text-emerald-400"></i>
+                    </div>
+                    +91 8412832442
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CENTRALIZED WORKSPACE LAYOUT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-8 flex flex-col lg:flex-row gap-8 relative">
+
+        <!-- CONTENT PANEL VIEW CONTAINER -->
+        <div class="flex-grow w-full lg:w-3/4 space-y-8">
+            
+            <!-- VIEW 1: PREEDITORSORG DASHBOARD -->
+            <section id="view-dashboard" class="space-y-8 animate-fade-in hidden">
+                
+                <!-- Main Branding Hero Block with Dynamic Glowing Accents -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-brand-950 border border-slate-800 p-8 lg:p-12 shadow-2xl">
+                    <div class="absolute -right-20 -top-20 w-80 h-80 bg-brand-600/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+                    <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+                    
+                    <div class="relative z-10 max-w-2xl space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-semibold text-brand-300">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Preeditorsorg Active Studio
+                        </div>
+                        <h2 class="text-3xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+                            Flawless Post-Production, Cinematic Edits &amp; Copywriting.
+                        </h2>
+                        <p class="text-slate-350 text-sm lg:text-base font-medium leading-relaxed">
+                            Need stunning high-definition edits, content localization, copy proofing, or visual assets? We deliver fast turnaround times for social media creators, corporations, and indie publishers.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-3.5 pt-2">
+                            <button onclick="switchView('services')" class="bg-brand-600 hover:bg-brand-500 text-white font-extrabold px-6 py-3.5 rounded-2xl text-xs tracking-wider uppercase transition-all shadow-lg shadow-brand-900/40 flex items-center gap-2 glow-btn-purple">
+                                <i class="fa-solid fa-rocket"></i> Get Started / Custom Quote
+                            </button>
+                            <button onclick="switchView('go-live')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-6 py-3.5 rounded-2xl text-xs tracking-wider uppercase transition-all flex items-center gap-2 glow-btn-green">
+                                <i class="fa-solid fa-circle-play"></i> Make This Live on Google
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Suite Launch Grid -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-cubes text-brand-500"></i> Live Tools Workspaces
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Document Workspace Panel link -->
+                        <div onclick="switchView('text-editor')" class="group relative bg-slate-900/65 hover:bg-slate-905 border border-slate-800 hover:border-slate-700 rounded-2xl p-6 transition-all cursor-pointer shadow-lg hover:shadow-brand-500/5 hover:-translate-y-0.5">
+                            <div class="w-12 h-12 rounded-xl bg-violet-600/10 group-hover:bg-violet-600/25 text-violet-400 flex items-center justify-center text-xl font-bold mb-4 transition-colors">
+                                <i class="fa-solid fa-file-invoice"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-violet-400 transition-colors flex items-center justify-between">
+                                WYSIWYG &amp; Rich Document Editor
+                                <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                            </h4>
+                            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                                Write copy drafts, auto-calculate document metrics, clean styles, listen with Text-To-Speech reader playback, and export clean text drafts locally.
+                            </p>
+                        </div>
+
+                        <!-- Canvas Image Editor Workspace Panel link -->
+                        <div onclick="switchView('image-editor')" class="group relative bg-slate-900/65 hover:bg-slate-905 border border-slate-800 hover:border-slate-700 rounded-2xl p-6 transition-all cursor-pointer shadow-lg hover:shadow-brand-500/5 hover:-translate-y-0.5">
+                            <div class="w-12 h-12 rounded-xl bg-sky-600/10 group-hover:bg-sky-600/25 text-sky-450 flex items-center justify-center text-xl font-bold mb-4 transition-colors">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-white group-hover:text-sky-450 transition-colors flex items-center justify-between">
+                                Live Image Filters &amp; Canvas
+                                <i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+                            </h4>
+                            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">
+                                Upload JPG/PNG files, adjust brightness, contrast, grayscale, rotate 90°, flip orientations horizontally, and download processed, final HD renders.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Dashboard Middle Ad Banner -->
+                <div class="bg-gradient-to-r from-slate-900 to-indigo-950/70 border border-slate-800 rounded-2xl p-6 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+                    <span class="absolute top-0 right-0 text-[8px] uppercase font-black tracking-widest bg-indigo-500/25 text-indigo-300 px-2.5 py-1 rounded-bl-xl border-l border-b border-indigo-500/30">Native Sponsor Ad</span>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg shrink-0">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <div>
+                            <h4 id="ad-text-mid-title" class="text-base font-bold text-white">🎨 Looking for free design assets?</h4>
+                            <p id="ad-text-mid-desc" class="text-xs text-slate-400 mt-1">Unlock over 50,000+ ready-to-use vector overlays, templates, and layouts with Canva Premium trial elements.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 shrink-0">
+                        <a id="ad-link-mid" href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs px-5 py-3 rounded-xl transition-all shadow-lg shrink-0" onclick="registerAdClick('mid-banner')">
+                            Try Design Assets <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Professional Showcase / Highlighting Key Competencies -->
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-4">
+                        <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-450"></i> High-Grade Service Offerings
+                        </h3>
+                        <button onclick="switchView('services')" class="text-xs text-brand-400 hover:text-brand-300 font-bold flex items-center gap-1.5 transition-colors">
+                            Launch Price Calculator <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Video Post-Production Card -->
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-video"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-white">Cinematic Video Editing</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Multi-track audio adjustments, custom transitions, dynamic subtitle animations, timing optimization, color correction, and noise gates.
+                                </p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-4 flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Starting price</span>
+                                <span class="font-extrabold text-rose-400">₹2,499 / Video</span>
+                            </div>
+                        </div>
+
+                        <!-- E-Commerce Image Edits Card -->
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-white">Studio Photo Retouching</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Background drops, high-frequency separation, color correction, white balances, lighting optimization, and custom social mockup presets.
+                                </p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-4 flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Starting price</span>
+                                <span class="font-extrabold text-cyan-400">₹149 / Image</span>
+                            </div>
+                        </div>
+
+                        <!-- Copywriting & Proof Card -->
+                        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                </div>
+                                <h4 class="text-base font-bold text-white">SEO Copy &amp; Blog Proofs</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    High-converting newsletter scripts, blog posts, corporate website proofs, resume building, localization formats, and layout editing.
+                                </p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-4 flex items-center justify-between text-xs">
+                                <span class="text-slate-400">Starting price</span>
+                                <span class="font-extrabold text-emerald-400">₹1.5 / Word</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: WYSIWYG RICH TEXT WORKSPACE -->
+            <section id="view-text-editor" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-file-invoice text-brand-500"></i> WYSIWYG Document Editor
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-1">Compose content drafts, apply formatting styles, monitor characters, and trigger speech engines.</p>
+                        </div>
+                        <!-- Preset Fast Injections -->
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="applyTextPresetTemplate('newsletter')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-250 font-semibold border border-slate-700 transition-all">
+                                <i class="fa-solid fa-envelope mr-1 text-brand-400"></i> Newsletter Template
+                            </button>
+                            <button onclick="applyTextPresetTemplate('invoice')" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-250 font-semibold border border-slate-700 transition-all">
+                                <i class="fa-solid fa-receipt mr-1 text-emerald-400"></i> Proposal Invoice Preset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- WYSIWYG Control Panel Controls -->
+                    <div class="bg-slate-950 border-x border-t border-slate-800 p-2.5 rounded-t-xl mt-6 flex flex-wrap gap-1.5 items-center">
+                        <button onclick="executeTextCmd('bold')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Bold text">
+                            <i class="fa-solid fa-bold text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('italic')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Italic text">
+                            <i class="fa-solid fa-italic text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('underline')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Underline text">
+                            <i class="fa-solid fa-underline text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('strikeThrough')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Strikethrough">
+                            <i class="fa-solid fa-strikethrough text-xs"></i>
+                        </button>
+                        <div class="w-px h-5 bg-slate-800 mx-1"></div>
+                        <button onclick="executeTextCmd('justifyLeft')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Align left">
+                            <i class="fa-solid fa-align-left text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('justifyCenter')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Align center">
+                            <i class="fa-solid fa-align-center text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('justifyRight')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Align right">
+                            <i class="fa-solid fa-align-right text-xs"></i>
+                        </button>
+                        <div class="w-px h-5 bg-slate-800 mx-1"></div>
+                        <button onclick="executeTextCmd('insertUnorderedList')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Bullet List">
+                            <i class="fa-solid fa-list-ul text-xs"></i>
+                        </button>
+                        <button onclick="executeTextCmd('insertOrderedList')" class="p-2 rounded hover:bg-slate-800 text-slate-350 hover:text-white transition-colors" title="Numbered List">
+                            <i class="fa-solid fa-list-ol text-xs"></i>
+                        </button>
+                        <div class="w-px h-5 bg-slate-800 mx-1"></div>
+                        <button onclick="executeTextCmd('removeFormat')" class="p-2 rounded hover:bg-rose-950/50 text-slate-350 hover:text-rose-400 transition-colors" title="Clear All Formatting">
+                            <i class="fa-solid fa-eraser text-xs"></i>
+                        </button>
+                        
+                        <!-- Text-To-Speech Button -->
+                        <div class="ml-auto flex items-center gap-1.5">
+                            <button id="tts-btn" onclick="triggerTextReaderSpeaker()" class="px-3.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-805 text-slate-200 font-bold border border-slate-750 flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-volume-high text-brand-400"></i> Speak Draft
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Editable Core Section -->
+                    <div id="rich-text-area" contenteditable="true" oninput="calculateEditorStatistics()" class="w-full min-h-[350px] max-h-[500px] overflow-y-auto bg-slate-950 border-x border-b border-slate-800 rounded-b-xl p-6 focus:outline-none focus:ring-1 focus:ring-brand-500 text-slate-250 leading-relaxed text-sm prose prose-invert max-w-none">
+                        <h3>⚡ Preeditorsorg Rich Content Workspace</h3>
+                        <p>Write or paste your scripts, blogs, or corporate materials directly inside this editor workspace. Use formatting controls above to configure custom alignments, structured bullet lists, and bold headers.</p>
+                        <p>Our tools are built specifically for fast layout edits and real-time review cycles.</p>
+                    </div>
+
+                    <!-- Statistics Dashboard footer row -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                        <div class="flex items-center gap-4 text-xs text-slate-400 font-semibold">
+                            <span><strong id="editor-word-count" class="text-white text-sm">46</strong> WORDS</span>
+                            <span class="w-1 h-1 bg-slate-700 rounded-full"></span>
+                            <span><strong id="editor-char-count" class="text-white text-sm">419</strong> CHARACTERS</span>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button onclick="clearAllDocumentEditor()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 border border-rose-900/30 transition-all">
+                                <i class="fa-solid fa-trash mr-1.5"></i> Clear All
+                            </button>
+                            <button onclick="copyDocContentHTMLToClipboard()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-250 border border-slate-750 transition-all">
+                                <i class="fa-solid fa-copy mr-1.5"></i> Copy HTML
+                            </button>
+                            <button onclick="exportDocAsPlainFile()" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-xs font-black bg-brand-600 hover:bg-brand-500 text-white shadow-lg transition-all glow-btn-purple">
+                                <i class="fa-solid fa-download mr-1.5"></i> Export TXT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification feedback toast element -->
+                <div id="editor-toast" class="hidden fixed bottom-6 right-6 bg-slate-900 border border-brand-500/30 shadow-2xl px-5 py-3.5 rounded-2xl flex items-center gap-3 animate-fade-in-up z-50">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                    <span id="editor-toast-message" class="text-xs text-slate-200 font-bold">Copied HTML successfully!</span>
+                </div>
+            </section>
+
+            <!-- VIEW 3: CANVAS PHOTO STUDIO WORKSPACE -->
+            <section id="view-image-editor" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-crop-simple text-brand-500"></i> Image Canvas Filter Editor
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-1">Upload files, apply real-time rendering adjustments, rotate canvases, and download in HD resolution.</p>
+                        </div>
+                        
+                        <!-- Upload core input trigger link -->
+                        <div class="relative">
+                            <input type="file" id="image-upload" accept="image/*" class="hidden" onchange="processLocalImageFile(event)">
+                            <label for="image-upload" class="cursor-pointer bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-lg transition-all flex items-center gap-2 glow-btn-purple">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Custom Photo
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Editor Grid Core Structure -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                        
+                        <!-- Filters Selection Form Slider Deck -->
+                        <div class="lg:col-span-4 bg-slate-950 p-5 rounded-2xl border border-slate-850 space-y-5">
+                            <h3 class="text-xs font-extrabold text-slate-350 uppercase tracking-widest border-b border-slate-800 pb-2.5">Adjust Filters</h3>
+                            
+                            <!-- Brightness slider row -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Brightness</span>
+                                    <span id="label-brightness" class="text-brand-450 font-bold">100%</span>
+                                </div>
+                                <input type="range" id="filter-brightness" min="0" max="200" value="100" oninput="applyImageFiltersToCanvas()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Contrast slider row -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Contrast</span>
+                                    <span id="label-contrast" class="text-brand-450 font-bold">100%</span>
+                                </div>
+                                <input type="range" id="filter-contrast" min="0" max="200" value="100" oninput="applyImageFiltersToCanvas()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Saturation slider row -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Saturation</span>
+                                    <span id="label-saturation" class="text-brand-450 font-bold">100%</span>
+                                </div>
+                                <input type="range" id="filter-saturation" min="0" max="200" value="100" oninput="applyImageFiltersToCanvas()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Grayscale slider row -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Grayscale</span>
+                                    <span id="label-grayscale" class="text-brand-450 font-bold">0%</span>
+                                </div>
+                                <input type="range" id="filter-grayscale" min="0" max="100" value="0" oninput="applyImageFiltersToCanvas()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Sepia slider row -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs font-semibold">
+                                    <span class="text-slate-400">Sepia</span>
+                                    <span id="label-sepia" class="text-brand-450 font-bold">0%</span>
+                                </div>
+                                <input type="range" id="filter-sepia" min="0" max="100" value="0" oninput="applyImageFiltersToCanvas()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <!-- Transmutation controls -->
+                            <div class="border-t border-slate-850 pt-4 space-y-3">
+                                <span class="text-[10px] font-extrabold text-slate-550 uppercase tracking-widest block">Canvases Transform</span>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="rotateCanvas90Degrees()" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-350 border border-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                                        <i class="fa-solid fa-rotate-right text-brand-450"></i> Rotate 90°
+                                    </button>
+                                    <button onclick="flipCanvasHorizontally()" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-slate-350 border border-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                                        <i class="fa-solid fa-arrows-left-right text-brand-450"></i> Flip Horiz
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Clear all sliders -->
+                            <button onclick="resetCanvasFilterSliders()" class="w-full mt-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-350 hover:text-white transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrows-rotate"></i> Reset Filters
+                            </button>
+                        </div>
+
+                        <!-- Canvas Workspace Main Area -->
+                        <div class="lg:col-span-8 flex flex-col items-center justify-center bg-slate-950 border border-slate-850 p-6 rounded-2xl min-h-[400px] relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(#fff 1px, transparent 0), radial-gradient(#fff 1px, transparent 0); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+                            
+                            <!-- CANVAS CONTAINER -->
+                            <canvas id="editor-canvas" class="max-w-full max-h-[450px] shadow-2xl rounded-lg border border-slate-800 bg-slate-900 z-10 transition-all duration-200" width="600" height="400"></canvas>
+                            
+                            <div class="mt-4 text-center z-10">
+                                <p class="text-xs text-slate-500 leading-normal">Feel free to upload a custom JPG or PNG. Your edits are processed locally inside your secure web browser sandbox.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower Download Operations -->
+                    <div class="flex justify-end gap-3 mt-6 border-t border-slate-800 pt-5">
+                        <button onclick="downloadRenderedCanvasImage()" class="px-6 py-3.5 rounded-2xl text-xs font-black tracking-wider uppercase bg-brand-600 hover:bg-brand-500 text-white shadow-lg transition-all flex items-center gap-2 glow-btn-purple">
+                            <i class="fa-solid fa-download"></i> Save Final HD Render
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: SERVICES CALCULATOR & INSTANT DISPATCH -->
+            <section id="view-services" class="hidden space-y-8 animate-fade-in">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8">
+                    <div class="max-w-xl">
+                        <h2 class="text-xl font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-brand-500"></i> Preeditorsorg Pricing &amp; Dispatch Engine
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                            Configure your custom project type, specify quantitative size values, choose your speed tier, and instantly generate estimated totals linked to direct booking hotlines at **+91 8412832442**.
+                        </p>
+                    </div>
+
+                    <!-- Calculator grid columns -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+                        
+                        <!-- Configuration Form -->
+                        <div class="lg:col-span-7 bg-slate-950 border border-slate-855 p-6 rounded-2xl space-y-6">
+                            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-405 border-b border-slate-800 pb-3"><i class="fa-solid fa-sliders text-brand-405 mr-2"></i> Configure Spec Sheet</h3>
+                            
+                            <!-- Your Name input text row -->
+                            <div class="space-y-1.5">
+                                <label for="form-client-name" class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Your Name / Company</label>
+                                <input type="text" id="form-client-name" placeholder="E.g. John Doe Media" class="w-full bg-slate-900 border border-slate-800 focus:border-brand-500 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition-all">
+                            </div>
+
+                            <!-- Project Type Options dropdown -->
+                            <div class="space-y-1.5">
+                                <label for="form-project-type" class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Post-Production Type</label>
+                                <select id="form-project-type" onchange="runQuoteEngineCalculations()" class="w-full bg-slate-900 border border-slate-800 focus:border-brand-500 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition-all">
+                                    <option value="video" selected="">Cinematic Video Post-Production</option>
+                                    <option value="photo">Studio &amp; Mockup Photo Retouching</option>
+                                    <option value="copy">SEO Copywriting &amp; Publication Proofing</option>
+                                    <option value="bulk">Custom Multi-batch Corporate Assignment</option>
+                                </select>
+                            </div>
+
+                            <!-- Scale slider selection metric row -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-[10px] font-extrabold uppercase tracking-widest">
+                                    <span id="label-scale-type" class="text-slate-400">Video Minutes</span>
+                                    <span id="label-scale-value" class="text-brand-450 font-black text-xs">10 Video</span>
+                                </div>
+                                <input type="range" id="slider-scale-qty" min="1" max="60" value="10" oninput="runQuoteEngineCalculations()" class="w-full accent-brand-500 bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer" step="1">
+                            </div>
+
+                            <!-- Urgency radio metrics group -->
+                            <div class="space-y-2">
+                                <label class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Requested Delivery Speed</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form-urgency-tier" value="standard" checked="" onclick="runQuoteEngineCalculations()" class="peer sr-only">
+                                        <div class="bg-slate-900 peer-checked:bg-brand-600/15 border border-slate-800 peer-checked:border-brand-500 text-slate-450 peer-checked:text-white font-bold text-xs py-3 rounded-xl text-center transition-all">
+                                            Standard (5 Days)
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form-urgency-tier" value="express" onclick="runQuoteEngineCalculations()" class="peer sr-only">
+                                        <div class="bg-slate-900 peer-checked:bg-brand-600/15 border border-slate-800 peer-checked:border-brand-500 text-slate-450 peer-checked:text-white font-bold text-xs py-3 rounded-xl text-center transition-all">
+                                            Express (48h) (+25%)
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="form-urgency-tier" value="overnight" onclick="runQuoteEngineCalculations()" class="peer sr-only">
+                                        <div class="bg-slate-900 peer-checked:bg-brand-600/15 border border-slate-800 peer-checked:border-brand-500 text-slate-450 peer-checked:text-white font-bold text-xs py-3 rounded-xl text-center transition-all">
+                                            Overnight (24h) (+50%)
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price summary output presentation cards -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 to-brand-950/30 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-350 border-b border-slate-850 pb-3">Quotation Estimate</h3>
+                                
+                                <div class="space-y-2 text-xs text-slate-400">
+                                    <div class="flex justify-between font-semibold">
+                                        <span>Base Service rate</span>
+                                        <span id="output-base-rate" class="text-slate-200">₹2,499</span>
+                                    </div>
+                                    <div class="flex justify-between font-semibold">
+                                        <span>Quantity Multiplier</span>
+                                        <span id="output-multiplier" class="text-slate-200">x 10 Video</span>
+                                    </div>
+                                    <div class="flex justify-between font-semibold">
+                                        <span>Speed surcharge</span>
+                                        <span id="output-surcharge" class="text-slate-200">₹0</span>
+                                    </div>
+                                    <div class="border-t border-slate-800 my-2"></div>
+                                    <div class="flex justify-between text-base font-black text-white">
+                                        <span>Est. Project total</span>
+                                        <span id="output-total-rate" class="text-brand-400">₹24,990</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Instant booking links -->
+                            <div class="space-y-2.5">
+                                <button onclick="triggerWhatsAppFormDispatch()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg tracking-wider uppercase transition-all glow-btn-green">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i> Dispatch via WhatsApp
+                                </button>
+                                <a href="tel:+918412832442" class="block w-full text-center bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-slate-650 text-slate-200 font-bold py-3 rounded-xl text-xs transition-all">
+                                    <i class="fa-solid fa-phone mr-1.5"></i> Direct Phone Support Call
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: AD REVENUE CONSOLE MANAGER -->
+            <section id="view-ad-console" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-slate-800">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-amber-400"></i> Sponsor Revenue Manager
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-1">Simulate live website ad impressions, click conversion rates (CTR), CPC, and accumulated earnings in Rupees.</p>
+                        </div>
+                        <!-- Running state simulation controller toggler -->
+                        <button id="ad-sim-button" onclick="toggleActiveAdSimulationLoop()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-550 text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-1.5 glow-btn-green">
+                            <i class="fa-solid fa-play"></i> Run Live Simulation
+                        </button>
+                    </div>
+
+                    <!-- Grid metrics readout dashboard -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                        <div class="bg-slate-950 border border-slate-850 p-4.5 rounded-xl space-y-2">
+                            <span class="text-slate-550 text-[10px] font-extrabold uppercase tracking-widest block">Ad Impressions</span>
+                            <span id="label-stat-impressions" class="text-xl font-black text-white">4,323</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-850 p-4.5 rounded-xl space-y-2">
+                            <span class="text-slate-550 text-[10px] font-extrabold uppercase tracking-widest block">Ad Click Conversions</span>
+                            <span id="label-stat-clicks" class="text-xl font-black text-white">129</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-850 p-4.5 rounded-xl space-y-2">
+                            <span class="text-slate-550 text-[10px] font-extrabold uppercase tracking-widest block">Live Website CTR</span>
+                            <span id="label-stat-ctr" class="text-xl font-black text-amber-400">2.98%</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-850 p-4.5 rounded-xl space-y-2">
+                            <span class="text-slate-550 text-[10px] font-extrabold uppercase tracking-widest block">Simulated Earnings</span>
+                            <span id="label-stat-earnings" class="text-xl font-black text-emerald-400">₹3,412.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom sponsorship choices panel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                        
+                        <!-- Modify display ad presets -->
+                        <div class="lg:col-span-6 bg-slate-950/60 border border-slate-855 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-350 border-b border-slate-800 pb-2.5">Sponsor Theme Settings</h3>
+                            
+                            <div class="space-y-1.5">
+                                <label for="select-ad-sponsor" class="block text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">Select active sponsor campaign</label>
+                                <select id="select-ad-sponsor" onchange="switchSponsorshipThemePresets()" class="w-full bg-slate-905 border border-slate-800 focus:border-brand-500 rounded-xl px-4 py-3 text-sm text-slate-200 outline-none transition-all">
+                                    <option value="tech" selected="">Sponsorship: Technology &amp; VPS Hosting (Default)</option>
+                                    <option value="creator">Sponsorship: Creative Assets &amp; Studio Subscriptions</option>
+                                    <option value="business">Sponsorship: Business SaaS &amp; Team Platforms</option>
+                                </select>
+                            </div>
+
+                            <p class="text-xs text-slate-500 leading-normal bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                                Connect these placeholders easily to Google AdSense, media.net SDKs, or dedicated private sponsor campaign slots.
+                            </p>
+                        </div>
+
+                        <!-- Active placements controllers -->
+                        <div class="lg:col-span-6 bg-slate-950/60 border border-slate-855 p-5 rounded-2xl space-y-4">
+                            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-350 border-b border-slate-800 pb-2.5">Active Ad Placements</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs font-semibold">
+                                    <span class="text-slate-300">Display Header Ad Banner</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="check-ad-header" checked="" onchange="togglePlacementToggles('top')" class="sr-only peer">
+                                        <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-600"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between text-xs font-semibold">
+                                    <span class="text-slate-300">Display Dashboard Middle Native Ad Block</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="check-ad-middle" checked="" onchange="togglePlacementToggles('mid')" class="sr-only peer">
+                                        <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-600"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between text-xs font-semibold">
+                                    <span class="text-slate-300">Display Sidebar Floating Ad Unit</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="check-ad-sidebar" checked="" onchange="togglePlacementToggles('sidebar')" class="sr-only peer">
+                                        <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: GO LIVE & GOOGLE SEO SETUP WIZARD -->
+            <section id="view-go-live" class="space-y-6 animate-fade-in">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 space-y-6">
+                    <div class="border-b border-slate-800 pb-5">
+                        <span class="px-3 py-1 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 font-extrabold border border-emerald-500/30 uppercase tracking-widest inline-block mb-3.5">Deployment Wizard</span>
+                        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-emerald-450"></i> Put Preeditorsorg Live on Google
+                        </h2>
+                        <p class="text-xs text-slate-405 mt-1 leading-relaxed">
+                            Since you are in a collaborative staging dashboard, your file must be pushed onto a static web hosting server so people can find your contact information, calculate prices, and find you on Google Search!
+                        </p>
+                    </div>
+
+                    <!-- Setup Guide Columns -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- Left Side: Interactive Steps -->
+                        <div class="lg:col-span-7 space-y-6">
+                            
+                            <!-- Step 1: Save file -->
+                            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-855 flex items-start gap-4 transition-all">
+                                <div class="w-8 h-8 rounded-full bg-emerald-600/10 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20 font-black text-sm">1</div>
+                                <div class="space-y-3 flex-1">
+                                    <h3 class="text-sm font-bold text-slate-200">Download the Production Code File</h3>
+                                    <p class="text-xs text-slate-400 leading-normal">
+                                        Click the button below to dynamically compile your customized layout into a standard, clean, and live-ready single-page code file named <strong class="text-slate-200">index.html</strong>.
+                                    </p>
+                                    <button onclick="downloadWebsiteCode()" class="px-5 py-3 rounded-xl text-xs font-black tracking-wider uppercase bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition-all flex items-center gap-2 glow-btn-green mt-2">
+                                        <i class="fa-solid fa-file-arrow-download text-sm"></i> 📥 Download index.html File
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Deploy to Netlify -->
+                            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-855 flex items-start gap-4 transition-all">
+                                <div class="w-8 h-8 rounded-full bg-brand-600/10 text-brand-400 flex items-center justify-center shrink-0 border border-brand-500/20 font-black text-sm">2</div>
+                                <div class="space-y-2 flex-1">
+                                    <h3 class="text-sm font-bold text-slate-200">Host It Free in 30 Seconds</h3>
+                                    <p class="text-xs text-slate-400 leading-normal">
+                                        The fastest, completely free method is using <strong class="text-slate-250">Netlify Drop</strong>. No code skills needed!
+                                    </p>
+                                    <ol class="list-decimal list-inside text-[11px] text-slate-455 space-y-1.5 pl-1">
+                                        <li>Create a folder on your computer named <code class="bg-slate-900 px-1 py-0.5 rounded border border-slate-800 text-brand-400">preeditorsorg</code>.</li>
+                                        <li>Move your downloaded <code class="text-slate-200">index.html</code> file inside that folder.</li>
+                                        <li>Open <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline font-bold">Netlify Drop (app.netlify.com/drop) <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a> in your browser.</li>
+                                        <li>Drag and drop your folder into the upload window on their screen.</li>
+                                    </ol>
+                                    <p class="text-[11px] text-emerald-450 font-semibold"><i class="fa-solid fa-circle-check"></i> Your site is immediately live with a custom shareable URL!</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Google Search console indexing -->
+                            <div class="bg-slate-950 p-5 rounded-2xl border border-slate-855 flex items-start gap-4 transition-all">
+                                <div class="w-8 h-8 rounded-full bg-amber-600/10 text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/20 font-black text-sm">3</div>
+                                <div class="space-y-2 flex-1">
+                                    <h3 class="text-sm font-bold text-slate-200">Appear on Google Search Results</h3>
+                                    <p class="text-xs text-slate-400 leading-normal">
+                                        Once your site is live, tell Google so it crawls and indexes your page.
+                                    </p>
+                                    <ul class="list-disc list-inside text-[11px] text-slate-455 space-y-1 pl-1">
+                                        <li>Go to <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" class="text-amber-450 hover:underline font-bold">Google Search Console <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>.</li>
+                                        <li>Add your live website URL (e.g., <code class="text-slate-300">https://your-site.netlify.app</code>) as a property.</li>
+                                        <li>Click on "URL Inspection" and submit a "Request Indexing" action.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: SEO Configurations Meta Copy -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 to-brand-955/20 p-5 rounded-2xl border border-slate-850 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-300">Google SEO Optimizations</h3>
+                                <p class="text-[11px] text-slate-400 leading-relaxed">
+                                    This file already includes high-converting metadata blocks embedded in the header context to target critical terms like:
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Preeditorsorg Services</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Professional Editors</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Contact +91 8412832442</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">Cinematic Video</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-850 space-y-2">
+                                    <span class="text-[9px] font-extrabold tracking-widest text-slate-500 uppercase block">Embedded SEO Snippet</span>
+                                    <code class="text-[10px] text-brand-300 block overflow-x-auto whitespace-nowrap bg-slate-950 p-2 rounded border border-slate-800">
+                                        &lt;meta name="description" content="Preeditorsorg Professional Video Editing &amp; Copywriting..."&gt;
+                                    </code>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900/40 p-3 rounded-xl border border-slate-850 space-y-2.5">
+                                <h4 class="text-[10px] font-extrabold uppercase tracking-widest text-slate-300">💡 Custom Domain Upgrades</h4>
+                                <p class="text-[10px] text-slate-500 leading-normal">
+                                    Later, you can buy <strong class="text-slate-300">preeditorsorg.com</strong> or <strong class="text-slate-300">preeditors.org</strong> on GoDaddy or Namecheap and link it to Netlify with 1 click for free.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SIDEBAR AD SLOTS & INFORMATION CARD COLUMNS -->
+        <aside class="w-full lg:w-1/4 space-y-6">
+            
+            <!-- SIDEBAR AD BANNER ELEMENT -->
+            <div id="sidebar-ad-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between h-[300px] shadow-lg">
+                <span class="absolute top-0 right-0 text-[8px] uppercase font-black tracking-widest bg-amber-500/25 text-amber-400 px-2.5 py-1 rounded-bl-xl border-l border-b border-amber-500/30">Sponsor Offer</span>
+                
+                <div class="space-y-3">
+                    <div class="w-9 h-9 bg-amber-550/10 rounded-lg flex items-center justify-center text-amber-450 text-base">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4 id="ad-text-side-title" class="text-sm font-bold text-white">🎓 Preeditorsorg Editing Mastery Course</h4>
+                    <p id="ad-text-side-desc" class="text-xs text-slate-400 leading-relaxed">
+                        Become a professional editor! Master Premiere Pro, colorist workflows, grading layers, and freelance management.
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <a id="ad-link-side" href="https://www.udemy.com" target="_blank" rel="noopener noreferrer" class="block text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 rounded-xl text-xs transition-all animate-bounce" onclick="registerAdClick('sidebar-banner')">
+                        Join Course Now <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </a>
+                    <button onclick="dismissAdElement('sidebar-ad-card')" class="w-full text-center text-[10px] text-slate-500 hover:text-slate-400 font-semibold uppercase tracking-wider transition-colors">
+                        Dismiss Sponsored Offer
+                    </button>
+                </div>
+            </div>
+
+            <!-- DIRECT STUDIO CONTACT CARD -->
+            <div class="bg-gradient-to-br from-slate-900 to-brand-950/20 border border-slate-850 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700">
+                        <i class="fa-solid fa-headset text-brand-405"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-[9px] text-slate-500 font-extrabold uppercase tracking-widest">Preeditorsorg Desk</h4>
+                        <p class="text-xs font-bold text-white">Direct Hotlines</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-800/80 pt-3.5 space-y-2 text-xs">
+                    <a href="tel:+918412832442" class="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
+                        <i class="fa-solid fa-phone text-emerald-455 w-4 text-xs"></i>
+                        <span>+91 8412832442</span>
+                    </a>
+                    <a href="https://wa.me/918412832442?text=Hello%20Preeditorsorg" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors">
+                        <i class="fa-brands fa-whatsapp text-emerald-455 w-4 text-sm"></i>
+                        <span>Dispatch WhatsApp Enquiry</span>
+                    </a>
+                </div>
+
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Corporate contract packages, multi-batch video formats, custom graphic layout plans, and proofing files are processed with strict NDA bounds.
+                </p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- FLOATING CORNER BUTTONS FOR DIRECT ACCESS -->
+    <div class="fixed bottom-6 left-6 z-40 flex flex-col gap-2">
+        <a href="tel:+918412832442" class="w-12 h-12 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full flex items-center justify-center shadow-2xl transition-all scale-100 hover:scale-110" title="Call Preeditorsorg Direct">
+            <i class="fa-solid fa-phone text-sm"></i>
+        </a>
+        <a href="https://wa.me/918412832442?text=Hi%20Preeditorsorg!%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full flex items-center justify-center shadow-2xl transition-all scale-100 hover:scale-110 glow-btn-green" title="WhatsApp Chat Setup">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+        </a>
+    </div>
+
+    <!-- MAIN ROOT FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 mt-12 py-8 px-4 lg:px-8 text-slate-500 text-xs font-medium">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center md:text-left">
+                <p class="text-slate-300 font-bold">Preeditorsorg Professional Creative Suite</p>
+                <p>Designed and optimized for professional creators. For immediate contracts, call +91 8412832442.</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="switchView('dashboard')" class="hover:text-slate-300 transition-colors">Home</button>
+                <button onclick="switchView('text-editor')" class="hover:text-slate-300 transition-colors">Doc Editor</button>
+                <button onclick="switchView('image-editor')" class="hover:text-slate-300 transition-colors">Image Canvas</button>
+                <button onclick="switchView('ad-console')" class="hover:text-slate-300 transition-colors">Sponsorships Desk</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC BLOCK -->
+    <script>
+        // Global variables for managing application state
+        let currentActiveViewId = 'dashboard';
+        let adSimThread = null;
+        let isSimCurrentlyRunning = false;
+        
+        // Initial Mock Metrics for Sponsorship simulation
+        let adSimStatistics = {
+            impressions: 4320,
+            clicks: 129,
+            ctr: 2.98,
+            earnings: 3412.50
+        };
+
+        // Core Image Editor Canvas State management
+        const coreCanvasElement = document.getElementById('editor-canvas');
+        const coreCanvasContext = coreCanvasElement.getContext('2d');
+        let currentLoadedImage = new Image();
+        let currentRotationState = 0;
+        let isFlippedHorizontally = false;
+
+        // Custom sponsor presets mapping
+        const interactiveAdPresets = {
+            tech: {
+                top: {
+                    text: "✨ Premium VPS Cloud Servers by Hostinger. 99.9% Uptime with SSD speed. Use code PREEDITORS for extra 10% off!",
+                    link: "https://www.hostinger.com"
+                },
+                mid: {
+                    title: "🎨 Looking for free design assets?",
+                    desc: "Unlock over 50,000+ ready-to-use vector overlays, templates, and layouts with Canva Premium trial elements.",
+                    link: "https://www.canva.com",
+                    btnText: "Try Design Assets"
+                },
+                side: {
+                    title: "🎓 Preeditorsorg Editing Mastery Course",
+                    desc: "Become a professional editor! Master Premiere Pro, colorist workflows, grading layers, and freelance management.",
+                    link: "https://www.udemy.com"
+                },
+                bottom: {
+                    text: "✨ Accelerate your YouTube reach with VidIQ Pro scripts.",
+                    link: "https://vidiq.com"
+                }
+            },
+            creator: {
+                top: {
+                    text: "🎥 High-definition custom overlays, sound effects, and motion assets on Motion Array.",
+                    link: "https://motionarray.com"
+                },
+                mid: {
+                    title: "🔥 Envato Elements: 40% Off Creative Licenses",
+                    desc: "Unlimited visual template drafts, background tracks, presentation assets, vector elements, and premium web panels.",
+                    link: "https://elements.envato.com",
+                    btnText: "Try Envato Elements"
+                },
+                side: {
+                    title: "🎧 Level Up Content Soundtracks",
+                    desc: "Obtain high-quality licensing for your cinematic, electronic, or corporate scores inside Epidemic Sound library.",
+                    link: "https://www.epidemicsound.com"
+                },
+                bottom: {
+                    text: "🎨 Build interactive Figma responsive canvas mockups for web assets.",
+                    link: "https://www.figma.com"
+                }
+            },
+            business: {
+                top: {
+                    text: "🚀 Organize all editing deadlines and feedback tasks with Notion Pro. Free for individual teams.",
+                    link: "https://www.notion.so"
+                },
+                mid: {
+                    title: "💼 Scale B2B Lead Pipelines Fast",
+                    desc: "Extract premium business directories, warm client emails, and telephone lists using Apollo.io integrations.",
+                    link: "https://www.apollo.io",
+                    btnText: "Unlock Cold Leads"
+                },
+                side: {
+                    title: "📧 Author Authority Newsletters",
+                    desc: "Compose premium content emails, distribute newsletters, and monetize subscriber traffic with Beehiiv publishing platform.",
+                    link: "https://www.beehiiv.com"
+                },
+                bottom: {
+                    text: "⚡ Instantly track, invoice, and bill clients with Wave Accounting.",
+                    link: "https://www.waveapps.com"
+                }
+            }
+        };
+
+        // Window load initialization execution
+        window.onload = function() {
+            // Load initial visual assets
+            loadPlaceholderImageInCanvas();
+            calculateEditorStatistics();
+            runQuoteEngineCalculations();
+            
+            // Initiate silent passive background traffic simulations
+            startBackgroundPassiveSponsorTraffic();
+        }
+
+        // NAVIGATION CONTROLLER TACTICS
+        function switchView(viewId) {
+            const listAllViews = ['view-dashboard', 'view-text-editor', 'view-image-editor', 'view-services', 'view-ad-console', 'view-go-live'];
+            listAllViews.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            // Display selected block
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            // Reset navigation highlight classes
+            const navElements = document.querySelectorAll('.nav-btn');
+            navElements.forEach(element => {
+                element.className = "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-slate-200 transition-all duration-200";
+            });
+
+            // Highlight chosen navigation element
+            const activeNavElement = document.getElementById(`nav-${viewId}`);
+            if (activeNavElement) {
+                if (viewId === 'go-live') {
+                    activeNavElement.className = "nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all duration-200 bg-emerald-600 text-white shadow-sm";
+                } else {
+                    activeNavElement.className = "nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-brand-600 text-white shadow-sm";
+                }
+            }
+
+            currentActiveViewId = viewId;
+
+            // Scroll window viewport smoothly to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Hide drawer overlay
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function toggleMobileNavDrawer() {
+            const drawerElement = document.getElementById('mobile-menu');
+            drawerElement.classList.toggle('hidden');
+        }
+
+        // AD INTERACTIVE VISUAL PLACEMENTS
+        function togglePlacementToggles(positionKey) {
+            if (positionKey === 'top') {
+                const element = document.getElementById('top-ad-banner');
+                element.style.display = document.getElementById('check-ad-header').checked ? 'block' : 'none';
+            } else if (positionKey === 'mid') {
+                const element = document.getElementById('ad-text-mid-title').parentElement.parentElement;
+                element.style.display = document.getElementById('check-ad-middle').checked ? 'flex' : 'none';
+            } else if (positionKey === 'sidebar') {
+                const element = document.getElementById('sidebar-ad-card');
+                element.style.display = document.getElementById('check-ad-sidebar').checked ? 'flex' : 'none';
+            }
+        }
+
+        function dismissAdElement(targetId) {
+            const element = document.getElementById(targetId);
+            if (element) {
+                element.style.transition = 'all 0.3s ease';
+                element.style.opacity = '0';
+                element.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    element.style.display = 'none';
+                    // Synchronize checkbox toggles in ad manager console
+                    if (targetId === 'top-ad-banner') {
+                        document.getElementById('check-ad-header').checked = false;
+                    } else if (targetId === 'sidebar-ad-card') {
+                        document.getElementById('check-ad-sidebar').checked = false;
+                    }
+                }, 300);
+            }
+        }
+
+        // Switch campaigns and update all text
+        function switchSponsorshipThemePresets() {
+            const currentSelectedCampaign = document.getElementById('select-ad-sponsor').value;
+            const campaignMetrics = interactiveAdPresets[currentSelectedCampaign];
+
+            if (campaignMetrics) {
+                // Configure top ad properties
+                document.getElementById('ad-text-top').innerText = campaignMetrics.top.text;
+                document.getElementById('ad-link-top').href = campaignMetrics.top.link;
+
+                // Configure middle ad properties
+                document.getElementById('ad-text-mid-title').innerText = campaignMetrics.mid.title;
+                document.getElementById('ad-text-mid-desc').innerText = campaignMetrics.mid.desc;
+                document.getElementById('ad-link-mid').href = campaignMetrics.mid.link;
+                document.getElementById('ad-link-mid').innerHTML = `${campaignMetrics.mid.btnText} <i class="fa-solid fa-chevron-right ml-1"></i>`;
+
+                // Configure sidebar ad properties
+                document.getElementById('ad-text-side-title').innerText = campaignMetrics.side.title;
+                document.getElementById('ad-text-side-desc').innerText = campaignMetrics.side.desc;
+                document.getElementById('ad-link-side').href = campaignMetrics.side.link;
+
+                // Configure bottom ad properties
+                document.getElementById('ad-text-bottom').innerText = campaignMetrics.bottom.text;
+                document.getElementById('ad-link-bottom').href = campaignMetrics.bottom.link;
+            }
+        }
+
+        // PASSIVE LIVE AD STATISTICS CALCULATIONS
+        function startBackgroundPassiveSponsorTraffic() {
+            setInterval(() => {
+                const scalingFactor = isSimCurrentlyRunning ? 15 : 1;
+                adSimStatistics.impressions += Math.floor(Math.random() * 3 * scalingFactor);
+                
+                // Add click metrics randomly
+                if (Math.random() > 0.85) {
+                    adSimStatistics.clicks += Math.floor(Math.random() * 2 * scalingFactor);
+                    adSimStatistics.ctr = ((adSimStatistics.clicks / adSimStatistics.impressions) * 100).toFixed(2);
+                    // Standard Rupee payouts ticker
+                    adSimStatistics.earnings += parseFloat((Math.random() * 25 * scalingFactor).toFixed(2));
+                }
+                
+                syncSimulationUIDisplay();
+            }, 3000);
+        }
+
+        function toggleActiveAdSimulationLoop() {
+            const triggerButton = document.getElementById('ad-sim-button');
+            if (isSimCurrentlyRunning) {
+                isSimCurrentlyRunning = false;
+                triggerButton.innerHTML = `<i class="fa-solid fa-play"></i> Run Live Simulation`;
+                triggerButton.className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-550 text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-1.5 glow-btn-green";
+            } else {
+                isSimCurrentlyRunning = true;
+                triggerButton.innerHTML = `<i class="fa-solid fa-pause"></i> Pause Sim`;
+                triggerButton.className = "px-4 py-2 bg-rose-600 hover:bg-rose-550 text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-1.5";
+            }
+        }
+
+        function registerAdClick(locationDescriptor) {
+            adSimStatistics.clicks += 1;
+            adSimStatistics.earnings += 35.50; // Premium CPC adjustment
+            adSimStatistics.ctr = ((adSimStatistics.clicks / adSimStatistics.impressions) * 100).toFixed(2);
+            syncSimulationUIDisplay();
+        }
+
+        function syncSimulationUIDisplay() {
+            document.getElementById('label-stat-impressions').innerText = adSimStatistics.impressions.toLocaleString();
+            document.getElementById('label-stat-clicks').innerText = adSimStatistics.clicks.toLocaleString();
+            document.getElementById('label-stat-ctr').innerText = adSimStatistics.ctr + '%';
+            document.getElementById('label-stat-earnings').innerText = '₹' + adSimStatistics.earnings.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+
+        // WYSIWYG EXECUTION LOGIC
+        function executeTextCmd(formattingCommand) {
+            document.execCommand(formattingCommand, false, null);
+            calculateEditorStatistics();
+        }
+
+        function calculateEditorStatistics() {
+            const editBlock = document.getElementById('rich-text-area');
+            const cleanString = editBlock.innerText || editBlock.textContent;
+            
+            // Extract word sets
+            const isolatedWords = cleanString.trim().split(/\s+/).filter(word => word.length > 0);
+            const sizeWordsCount = isolatedWords.length;
+            const sizeCharactersCount = cleanString.length;
+
+            document.getElementById('editor-word-count').innerText = sizeWordsCount;
+            document.getElementById('editor-char-count').innerText = sizeCharactersCount;
+        }
+
+        function clearAllDocumentEditor() {
+            const editBlock = document.getElementById('rich-text-area');
+            editBlock.innerHTML = "";
+            calculateEditorStatistics();
+        }
+
+        function copyDocContentHTMLToClipboard() {
+            const editBlock = document.getElementById('rich-text-area');
+            const placeholderTextArea = document.createElement('textarea');
+            placeholderTextArea.value = editBlock.innerHTML;
+            document.body.appendChild(placeholderTextArea);
+            placeholderTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(placeholderTextArea);
+
+            triggerPopupNotificationToast("Document HTML successfully copied to clipboard!");
+        }
+
+        function exportDocAsPlainFile() {
+            const editBlock = document.getElementById('rich-text-area');
+            const rawDraftText = editBlock.innerText || editBlock.textContent;
+            
+            const fileAnchor = document.createElement("a");
+            const compiledBlob = new Blob([rawDraftText], {type: 'text/plain'});
+            fileAnchor.href = URL.createObjectURL(compiledBlob);
+            fileAnchor.download = "preeditorsorg-content-draft.txt";
+            document.body.appendChild(fileAnchor);
+            fileAnchor.click();
+            document.body.removeChild(fileAnchor);
+
+            triggerPopupNotificationToast("Plain draft exported and saved successfully!");
+        }
+
+        function applyTextPresetTemplate(presetKey) {
+            const editBlock = document.getElementById('rich-text-area');
+            if (presetKey === 'newsletter') {
+                editBlock.innerHTML = `
+                    <h3>✉️ Weekly Preeditorsorg Dispatch</h3>
+                    <p>Hello community,</p>
+                    <p>Welcome back to this week's creative publication! We are highlighting three post-production strategies:</p>
+                    <ul>
+                        <li><strong>Color Grids:</strong> Ensure consistent coloring vectors across high-saturation video setups.</li>
+                        <li><strong>Audio Gates:</strong> Run low-pass adjustments to isolate background environmental noise.</li>
+                        <li><strong>Dynamic Pacing:</strong> Place engaging animations during initial 3-second segments.</li>
+                    </ul>
+                    <p>Interested in professional custom colorist works? Reach out to our direct call support!</p>
+                `;
+            } else if (presetKey === 'invoice') {
+                editBlock.innerHTML = `
+                    <h3>📄 Project Spec Sheet Proposal Invoice</h3>
+                    <p><strong>To:</strong> Creative Enterprises Inc.<br><strong>Date:</strong> May 2026<br><strong>Issuer:</strong> Preeditorsorg Studio</p>
+                    <p>We are excited to build custom multimedia deliverables detailed below:</p>
+                    <ol>
+                        <li><strong>Premium YouTube Post-Production (5 Videos):</strong> ₹12,495</li>
+                        <li><strong>Grading & High-fidelity Colorist Adjustments:</strong> ₹3,000</li>
+                        <li><strong>SEO Copywriting & Optimization:</strong> ₹4,500</li>
+                    </ol>
+                    <p><em>Estimate Project Total: ₹19,995</em></p>
+                    <p>Submit 50% retainer using our billing details to confirm placement.</p>
+                `;
+            }
+            calculateEditorStatistics();
+        }
+
+        function triggerTextReaderSpeaker() {
+            const editBlock = document.getElementById('rich-text-area');
+            const spokenDraft = editBlock.innerText || editBlock.textContent;
+            
+            if ('speechSynthesis' in window) {
+                // Terminate any running outputs
+                window.speechSynthesis.cancel();
+                
+                const spokenUtteranceObj = new SpeechSynthesisUtterance(spokenDraft);
+                spokenUtteranceObj.rate = 1.0;
+                
+                const triggerButton = document.getElementById('tts-btn');
+                triggerButton.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-1.5"></i> Speaking...`;
+                
+                spokenUtteranceObj.onend = () => {
+                    triggerButton.innerHTML = `<i class="fa-solid fa-volume-high text-brand-400"></i> Speak Draft`;
+                };
+
+                spokenUtteranceObj.onerror = () => {
+                    triggerButton.innerHTML = `<i class="fa-solid fa-volume-high text-brand-400"></i> Speak Draft`;
+                };
+
+                window.speechSynthesis.speak(spokenUtteranceObj);
+            } else {
+                triggerPopupNotificationToast("Speech synthesis is unsupported in this browser.");
+            }
+        }
+
+        function triggerPopupNotificationToast(notificationText) {
+            const toastElement = document.getElementById('editor-toast');
+            document.getElementById('editor-toast-message').innerText = notificationText;
+            
+            toastElement.classList.remove('hidden');
+            setTimeout(() => {
+                toastElement.classList.add('hidden');
+            }, 3000);
+        }
+
+
+        // IMAGE CANVAS RENDERING METHODS
+        function loadPlaceholderImageInCanvas() {
+            currentLoadedImage.crossOrigin = "anonymous";
+            currentLoadedImage.onload = function() {
+                coreCanvasElement.width = 600;
+                coreCanvasElement.height = 400;
+                drawImageToCanvasViewport();
+            }
+            // Dynamic premium placeholder pattern
+            currentLoadedImage.src = "https://placehold.co/600x400/0f172a/8b5cf6?text=Preeditorsorg+Workspace";
+        }
+
+        function processLocalImageFile(uploadEvent) {
+            const fileReaderObj = new FileReader();
+            fileReaderObj.onload = function(readerEvent) {
+                const newImgObj = new Image();
+                newImgObj.onload = function() {
+                    currentLoadedImage = newImgObj;
+                    
+                    // Constrain viewport boundaries
+                    coreCanvasElement.width = newImgObj.width > 1200 ? 1200 : newImgObj.width;
+                    coreCanvasElement.height = (coreCanvasElement.width / newImgObj.width) * newImgObj.height;
+                    
+                    resetCanvasFilterSliders();
+                }
+                newImgObj.src = readerEvent.target.result;
+            }
+            if (uploadEvent.target.files[0]) {
+                fileReaderObj.readAsDataURL(uploadEvent.target.files[0]);
+            }
+        }
+
+        function drawImageToCanvasViewport() {
+            if (!currentLoadedImage.src) return;
+
+            coreCanvasContext.clearRect(0, 0, coreCanvasElement.width, coreCanvasElement.height);
+            coreCanvasContext.save();
+            
+            // Translate context coordinates to center point
+            coreCanvasContext.translate(coreCanvasElement.width / 2, coreCanvasElement.height / 2);
+            coreCanvasContext.rotate((currentRotationState * Math.PI) / 180);
+            
+            if (isFlippedHorizontally) {
+                coreCanvasContext.scale(-1, 1);
+            }
+
+            coreCanvasContext.drawImage(currentLoadedImage, -coreCanvasElement.width / 2, -coreCanvasElement.height / 2, coreCanvasElement.width, coreCanvasElement.height);
+            coreCanvasContext.restore();
+        }
+
+        function applyImageFiltersToCanvas() {
+            // Obtain parameter values
+            const valBrightness = document.getElementById('filter-brightness').value;
+            const valContrast = document.getElementById('filter-contrast').value;
+            const valSaturation = document.getElementById('filter-saturation').value;
+            const valGrayscale = document.getElementById('filter-grayscale').value;
+            const valSepia = document.getElementById('filter-sepia').value;
+
+            // Re-render slider text labels
+            document.getElementById('label-brightness').innerText = `${valBrightness}%`;
+            document.getElementById('label-contrast').innerText = `${valContrast}%`;
+            document.getElementById('label-saturation').innerText = `${valSaturation}%`;
+            document.getElementById('label-grayscale').innerText = `${valGrayscale}%`;
+            document.getElementById('label-sepia').innerText = `${valSepia}%`;
+
+            drawImageToCanvasViewport();
+
+            // Setup filters properties
+            coreCanvasContext.filter = `
+                brightness(${valBrightness}%)
+                contrast(${valContrast}%)
+                saturate(${valSaturation}%)
+                grayscale(${valGrayscale}%)
+                sepia(${valSepia}%)
+            `;
+
+            drawImageToCanvasViewport();
+            coreCanvasContext.filter = 'none';
+        }
+
+        function rotateCanvas90Degrees() {
+            currentRotationState = (currentRotationState + 90) % 360;
+            applyImageFiltersToCanvas();
+        }
+
+        function flipCanvasHorizontally() {
+            isFlippedHorizontally = !isFlippedHorizontally;
+            applyImageFiltersToCanvas();
+        }
+
+        function resetCanvasFilterSliders() {
+            currentRotationState = 0;
+            isFlippedHorizontally = false;
+
+            document.getElementById('filter-brightness').value = 100;
+            document.getElementById('filter-contrast').value = 100;
+            document.getElementById('filter-saturation').value = 100;
+            document.getElementById('filter-grayscale').value = 0;
+            document.getElementById('filter-sepia').value = 0;
+
+            applyImageFiltersToCanvas();
+        }
+
+        function downloadRenderedCanvasImage() {
+            const dataImgURL = coreCanvasElement.toDataURL('image/png');
+            const saveAnchor = document.createElement('a');
+            saveAnchor.download = 'preeditorsorg-processed.png';
+            saveAnchor.href = dataImgURL;
+            document.body.appendChild(saveAnchor);
+            saveAnchor.click();
+            document.body.removeChild(saveAnchor);
+        }
+
+
+        // QUOTE ESTIMATOR CALCULATION ENGINE
+        function runQuoteEngineCalculations() {
+            const projectType = document.getElementById('form-project-type').value;
+            const qtySlider = document.getElementById('slider-scale-qty');
+            const outputScaleLabel = document.getElementById('label-scale-type');
+            const outputScaleVal = document.getElementById('label-scale-value');
+
+            let costBasis = 0;
+            let currentQtyMultiplier = 0;
+            let metricNameString = "";
+
+            if (projectType === 'video') {
+                qtySlider.min = 1;
+                qtySlider.max = 60;
+                qtySlider.step = 1;
+                costBasis = 2499;
+                metricNameString = "Video Minutes";
+                currentQtyMultiplier = qtySlider.value;
+            } else if (projectType === 'photo') {
+                qtySlider.min = 1;
+                qtySlider.max = 150;
+                qtySlider.step = 1;
+                costBasis = 149;
+                metricNameString = "Images Processed";
+                currentQtyMultiplier = qtySlider.value;
+            } else if (projectType === 'copy') {
+                qtySlider.min = 100;
+                qtySlider.max = 5000;
+                qtySlider.step = 100;
+                costBasis = 1.5;
+                metricNameString = "Words Written";
+                currentQtyMultiplier = qtySlider.value;
+            } else if (projectType === 'bulk') {
+                qtySlider.min = 1;
+                qtySlider.max = 20;
+                qtySlider.step = 1;
+                costBasis = 9999;
+                metricNameString = "Corporate Batches";
+                currentQtyMultiplier = qtySlider.value;
+            }
+
+            outputScaleLabel.innerText = `${metricNameString}`;
+            outputScaleVal.innerText = `${qtySlider.value} ${metricNameString.split(" ")[0]}`;
+
+            let absolutePreCalculatedTotal = costBasis * currentQtyMultiplier;
+
+            // Apply urgency percentages
+            const urgencyTierChoice = document.querySelector('input[name="form-urgency-tier"]:checked').value;
+            let dynamicSurchargeRate = 0;
+
+            if (urgencyTierChoice === 'express') {
+                dynamicSurchargeRate = absolutePreCalculatedTotal * 0.25;
+            } else if (urgencyTierChoice === 'overnight') {
+                dynamicSurchargeRate = absolutePreCalculatedTotal * 0.50;
+            }
+
+            absolutePreCalculatedTotal += dynamicSurchargeRate;
+
+            // Render final rates into Summary Cards
+            document.getElementById('output-base-rate').innerText = `₹${costBasis.toLocaleString()}`;
+            document.getElementById('output-multiplier').innerText = `x ${qtySlider.value} ${metricNameString.split(" ")[0]}`;
+            document.getElementById('output-surcharge').innerText = `₹${Math.floor(dynamicSurchargeRate).toLocaleString()}`;
+            document.getElementById('output-total-rate').innerText = `₹${Math.floor(absolutePreCalculatedTotal).toLocaleString()}`;
+        }
+
+        function triggerWhatsAppFormDispatch() {
+            const clientName = document.getElementById('form-client-name').value || "Creative Client";
+            const projectType = document.getElementById('form-project-type').value;
+            const specifiedQuantity = document.getElementById('slider-scale-qty').value;
+            const urgencyTierChoice = document.querySelector('input[name="form-urgency-tier"]:checked').value;
+            const estimateTotalText = document.getElementById('output-total-rate').innerText;
+
+            let cleanProjectName = "";
+            if (projectType === 'video') cleanProjectName = "Cinematic Video Post-Production";
+            if (projectType === 'photo') cleanProjectName = "Studio Photo Retouching";
+            if (projectType === 'copy') cleanProjectName = "SEO Copywriting & Publication Proofs";
+            if (projectType === 'bulk') cleanProjectName = "Custom Multi-batch Corporate Assignment";
+
+            const payloadMessage = `Hello Preeditorsorg, I'm ${clientName}! I generated a service estimate using your online calculator. Here are my project details:
+- Spec Service: ${cleanProjectName}
+- Scale Metric: ${specifiedQuantity} Units
+- Requested Speed: ${urgencyTierChoice.toUpperCase()}
+- Estimate Total: ${estimateTotalText}
+
+Please let me know how we can coordinate sending assets!`;
+
+            const encodedMessage = encodeURIComponent(payloadMessage);
+            const dispatchWhatsAppURL = `https://wa.me/918412832442?text=${encodedMessage}`;
+            
+            // Redirect live browser viewport to WhatsApp endpoint
+            window.open(dispatchWhatsAppURL, '_blank');
+        }
+
+        // GO LIVE - DYNAMICALLY DOWNLOAD ACTIVE WORKSPACE HTML
+        function downloadWebsiteCode() {
+            // Retrieve entire active page content
+            let completeOuterHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            
+            // Generate clean Blob package
+            const compiledBlob = new Blob([completeOuterHTML], {type: 'text/html'});
+            const fileAnchor = document.createElement('a');
+            fileAnchor.href = URL.createObjectURL(compiledBlob);
+            fileAnchor.download = 'index.html';
+            document.body.appendChild(fileAnchor);
+            fileAnchor.click();
+            document.body.removeChild(fileAnchor);
+
+            triggerPopupNotificationToast("Your index.html downloaded successfully!");
+        }
+    </script>
+
+</body></html>
